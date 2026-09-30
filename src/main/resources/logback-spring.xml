@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Propiedades globales -->
+    <!-- Lee las propiedades desde Spring Boot -->
+    <springProperty scope="context" name="LOG_LEVEL" source="logging.app.level" defaultValue="INFO" />
+    <springProperty scope="context" name="LOG_PATH" source="logging.app.path" defaultValue="./logs" />
+
+    <property name="CONSOLE_LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId}] %-5level %logger{36} - %msg%n" />
+
+    <!-- Appender para Consola -->
+    <appender name="Console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Appender para Archivo con Rotación Diaria -->
+    <appender name="RollingFile" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/auth.log</file>
+
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <Pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</Pattern>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- Archivo diario comprimido en .gz -->
+            <fileNamePattern>${LOG_PATH}/archived/app-%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+            <!-- Conservar logs por 30 días -->
+            <maxHistory>90</maxHistory>
+            <!-- Límite de tamaño total -->
+            <totalSizeCap>3GB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Niveles de Log por Paquetes del proyecto, se establece en application.yaml -->
+    <logger name="ar.mirrow.interbanking" level="${LOG_LEVEL}" additivity="false">
+        <appender-ref ref="Console" />
+        <appender-ref ref="RollingFile" />
+    </logger>
+
+    <!-- Configuración Root para librerías de terceros -->
+    <root level="INFO">
+        <appender-ref ref="Console" />
+        <appender-ref ref="RollingFile" />
+    </root>
+
+</configuration>
