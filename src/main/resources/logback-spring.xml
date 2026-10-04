@@ -33,7 +33,7 @@
         </rollingPolicy>
     </appender>
 
-    <!-- Niveles de Log por Paquetes del proyecto, se establece en application.yaml -->
+    <!-- Niveles de Log por Paquetes del proyecto, se establece en application-dev.yaml -->
     <logger name="ar.mirrow.interbanking" level="${LOG_LEVEL}" additivity="false">
         <appender-ref ref="Console" />
         <appender-ref ref="RollingFile" />
