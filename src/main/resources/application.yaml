@@ -75,6 +75,10 @@ app:
   # URL del frontend
   frontend-url: ${AUTH_FRONTEND_URL}
 
+  # Direcciones permitidas por CORS.
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS}
+
 
 # ============================================================
 # Configuración de logs
