@@ -18,6 +18,9 @@ public class EmailService {
     @Value("${app.name}")
     private String applicationName;
 
+    @Value("${spring.mail.username}")
+    private String fromEmail;
+
     public void sendPasswordResetEmail(
             String email,
             String token
@@ -30,6 +33,8 @@ public class EmailService {
 
         SimpleMailMessage message =
                 new SimpleMailMessage();
+
+        message.setFrom(fromEmail);
 
         message.setTo(email);
 

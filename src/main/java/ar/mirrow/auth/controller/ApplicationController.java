@@ -22,7 +22,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/applications")
 @SecurityRequirement(name = "bearerAuth")
-@PreAuthorize("hasAuthority('APP_AUTH') and hasRole('ADMIN')")
+@PreAuthorize("hasAuthority('APP_AUTH') and hasRole('SUPERADMIN')")
 @RequiredArgsConstructor
 @Tag(
         name = "Gestión de Aplicaciones",

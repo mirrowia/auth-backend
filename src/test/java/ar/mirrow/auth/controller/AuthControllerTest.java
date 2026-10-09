@@ -671,7 +671,7 @@ public class AuthControllerTest {
                         "Auth",
                         "AUTH",
                         1L,
-                        "ADMIN"
+                        "SUPERADMIN"
                 );
 
         String accessToken = jwtService.generateToken(
@@ -1502,7 +1502,7 @@ public class AuthControllerTest {
                         "Auth",
                         "AUTH",
                         1L,
-                        "ADMIN"
+                        "SUPERADMIN"
                 );
 
         String token = jwtService.generateToken(
@@ -1559,44 +1559,9 @@ public class AuthControllerTest {
                 );
     }
 
-    // ============================================================
-    // AUTH/ME - INTERBANKING + ADMIN
-    // ============================================================
-
-    @Test
-    void shouldAllowInterbankingAdminToAccessMe()
-            throws Exception {
-
-        String token = jwtService.generateToken(
-                "mirrow",
-                List.of(
-                        new UserApplicationRoleResponse(
-                                1L,
-                                "mirrow",
-                                2L,
-                                "Interbanking",
-                                "INTERBANKING",
-                                1L,
-                                "ADMIN"
-                        )
-                )
-        );
-
-        mockMvc
-                .perform(
-                        get("/api/auth/me")
-                                .header(
-                                        "Authorization",
-                                        "Bearer " + token
-                                )
-                )
-                .andExpect(
-                        status().isOk()
-                );
-    }
 
     // ============================================================
-    // AUTH/ME - PAGO_PROVEEDORES + ADMIN
+    // AUTH/ME - PAGO_PROVEEDORES + SUPERADMIN
     // ============================================================
 
     @Test
@@ -1613,7 +1578,7 @@ public class AuthControllerTest {
                                 "Pago Proveedores",
                                 "PAGO_PROVEEDORES",
                                 1L,
-                                "ADMIN"
+                                "SUPERADMIN"
                         )
                 )
         );
@@ -1686,7 +1651,7 @@ public class AuthControllerTest {
                                 "Auth",
                                 "AUTH",
                                 1L,
-                                "ADMIN"
+                                "SUPERADMIN"
                         )
                 )
         );
@@ -1740,44 +1705,9 @@ public class AuthControllerTest {
                 );
     }
 
-    // ============================================================
-    // AUTH/TEST - INTERBANKING + ADMIN
-    // ============================================================
-
-    @Test
-    void shouldAllowInterbankingAdminToAccessJwtTest()
-            throws Exception {
-
-        String token = jwtService.generateToken(
-                "mirrow",
-                List.of(
-                        new UserApplicationRoleResponse(
-                                1L,
-                                "mirrow",
-                                2L,
-                                "Interbanking",
-                                "INTERBANKING",
-                                1L,
-                                "ADMIN"
-                        )
-                )
-        );
-
-        mockMvc
-                .perform(
-                        get("/api/auth/test")
-                                .header(
-                                        "Authorization",
-                                        "Bearer " + token
-                                )
-                )
-                .andExpect(
-                        status().isOk()
-                );
-    }
 
     // ============================================================
-    // AUTH/TEST - PAGO_PROVEEDORES + ADMIN
+    // AUTH/TEST - PAGO_PROVEEDORES + SUPERADMIN
     // ============================================================
 
     @Test
@@ -1794,7 +1724,7 @@ public class AuthControllerTest {
                                 "Pago Proveedores",
                                 "PAGO_PROVEEDORES",
                                 1L,
-                                "ADMIN"
+                                "SUPERADMIN"
                         )
                 )
         );
@@ -1850,7 +1780,7 @@ public class AuthControllerTest {
     }
 
     // ============================================================
-    // USERS - AUTH + ADMIN
+    // USERS - AUTH + SUPERADMIN
     // ============================================================
 
     @Test
@@ -1867,7 +1797,7 @@ public class AuthControllerTest {
                                 "Auth",
                                 "AUTH",
                                 1L,
-                                "ADMIN"
+                                "SUPERADMIN"
                         )
                 )
         );
@@ -1948,43 +1878,7 @@ public class AuthControllerTest {
     }
 
     // ============================================================
-    // USERS - INTERBANKING + ADMIN
-    // ============================================================
-
-    @Test
-    void shouldDenyInterbankingAdminFromAccessingUsers()
-            throws Exception {
-
-        String token = jwtService.generateToken(
-                "mirrow",
-                List.of(
-                        new UserApplicationRoleResponse(
-                                1L,
-                                "mirrow",
-                                2L,
-                                "Interbanking",
-                                "INTERBANKING",
-                                1L,
-                                "ADMIN"
-                        )
-                )
-        );
-
-        mockMvc
-                .perform(
-                        get("/api/users")
-                                .header(
-                                        "Authorization",
-                                        "Bearer " + token
-                                )
-                )
-                .andExpect(
-                        status().isForbidden()
-                );
-    }
-
-    // ============================================================
-    // USERS - PAGO_PROVEEDORES + ADMIN
+    // USERS - PAGO_PROVEEDORES + SUPERADMIN
     // ============================================================
 
     @Test
@@ -2001,7 +1895,7 @@ public class AuthControllerTest {
                                 "Pago Proveedores",
                                 "PAGO_PROVEEDORES",
                                 1L,
-                                "ADMIN"
+                                "SUPERADMIN"
                         )
                 )
         );

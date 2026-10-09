@@ -19,7 +19,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/user-application-roles")
-@PreAuthorize("hasAuthority('APP_AUTH') and hasRole('ADMIN')")
+@PreAuthorize("hasAuthority('APP_AUTH') and hasRole('SUPERADMIN')")
 @RequiredArgsConstructor
 @Tag(
         name = "Asignación de roles",

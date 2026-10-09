@@ -18,7 +18,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @SecurityRequirement(name = "bearerAuth")
-@PreAuthorize("hasAuthority('APP_AUTH') and hasRole('ADMIN')")
+@PreAuthorize("hasAuthority('APP_AUTH') and hasRole('SUPERADMIN')")
 @Tag(
         name = "Accesos de usuarios",
         description = "Gestión de aplicaciones y roles asignados a usuarios"
