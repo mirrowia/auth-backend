@@ -3,6 +3,7 @@ package ar.mirrow.auth.application.exception;
 import ar.mirrow.auth.application.exception.application.ApplicationCodeAlreadyExistsException;
 import ar.mirrow.auth.application.exception.application.ApplicationNotFoundException;
 import ar.mirrow.auth.application.exception.auth.InvalidRefreshTokenException;
+import ar.mirrow.auth.application.exception.auth.UsuarioDeshabilitadoException;
 import ar.mirrow.auth.application.exception.role.RoleNameAlreadyExistsException;
 import ar.mirrow.auth.application.exception.role.RoleNotFoundException;
 import ar.mirrow.auth.application.exception.user.*;
@@ -228,5 +229,19 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(status)
                 .body(body);
+    }
+
+    // ============================================================
+    // USUARIO DESHABILITADO
+    // ============================================================
+
+    @ExceptionHandler(UsuarioDeshabilitadoException.class)
+    public ResponseEntity<Map<String, Object>> handleUsuarioDeshabilitado(
+            UsuarioDeshabilitadoException exception
+    ) {
+        return buildResponse(
+                HttpStatus.FORBIDDEN,
+                exception.getMessage()
+        );
     }
 }

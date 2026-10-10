@@ -2,6 +2,7 @@ package ar.mirrow.auth.application.service.auth;
 
 import ar.mirrow.auth.application.dto.user.UserApplicationRoleResponse;
 import ar.mirrow.auth.application.dto.auth.MeResponse;
+import ar.mirrow.auth.application.exception.auth.UsuarioDeshabilitadoException;
 import ar.mirrow.auth.domain.model.Application;
 import ar.mirrow.auth.domain.model.RefreshToken;
 import ar.mirrow.auth.domain.model.User;
@@ -60,10 +61,7 @@ public class AuthService {
         // ========================================================
 
         if (!user.enabled()) {
-
-            throw new IllegalArgumentException(
-                    "Usuario deshabilitado"
-            );
+            throw new UsuarioDeshabilitadoException();
         }
 
         // ========================================================
@@ -166,10 +164,7 @@ public class AuthService {
         // ========================================================
 
         if (!user.enabled()) {
-
-            throw new IllegalArgumentException(
-                    "Usuario deshabilitado"
-            );
+            throw new UsuarioDeshabilitadoException();
         }
 
         // ========================================================
@@ -327,10 +322,7 @@ public class AuthService {
         // ========================================================
 
         if (!user.enabled()) {
-
-            throw new IllegalArgumentException(
-                    "Usuario deshabilitado"
-            );
+            throw new UsuarioDeshabilitadoException();
         }
 
         // ========================================================
