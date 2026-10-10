@@ -1,5 +1,6 @@
 package ar.mirrow.auth.controller;
 
+import ar.mirrow.auth.application.dto.auth.TokenResponse;
 import ar.mirrow.auth.application.dto.user.UserCreateRequest;
 import ar.mirrow.auth.application.dto.user.UserResponse;
 import ar.mirrow.auth.application.dto.user.UserUpdateRequest;
@@ -147,29 +148,18 @@ public class UserController {
 
     @Operation(
             summary = "Eliminar usuario",
-            description = "Elimina un usuario del sistema"
+            description = "Archiva los datos y accesos del usuario antes de eliminarlo"
     )
-    @ApiResponses({
-            @ApiResponse(
-                    responseCode = "204",
-                    description = "Usuario eliminado correctamente"
-            ),
-            @ApiResponse(
-                    responseCode = "404",
-                    description = "Usuario no encontrado"
-            )
-    })
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(
-            @Parameter(
-                    description = "Identificador del usuario",
-                    example = "1"
-            )
+    @SecurityRequirement(name = "bearerAuth")
+    @PreAuthorize("hasRole('SUPERADMIN')")
+    @DeleteMapping("{id}")
+    public ResponseEntity<TokenResponse> deleteUser(
             @PathVariable Long id
     ) {
-
         userService.delete(id);
 
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(
+                new TokenResponse("Usuario eliminado correctamente")
+        );
     }
 }

@@ -35,7 +35,6 @@ public class UserApplicationRoleService {
     // ============================================================
     // ASIGNAR ROL
     // ============================================================
-
     public UserApplicationRoleResponse assign(
             UserApplicationRoleCreateRequest request
     ) {
@@ -78,7 +77,6 @@ public class UserApplicationRoleService {
     // ============================================================
     // LISTAR ROLES DE UN USUARIO
     // ============================================================
-
     public List<UserApplicationRoleResponse>
     findByUserId(Long userId) {
 
@@ -94,7 +92,6 @@ public class UserApplicationRoleService {
     // ============================================================
     // LISTAR USUARIOS DE UNA APLICACIÓN
     // ============================================================
-
     public List<UserApplicationRoleResponse>
     findByApplicationId(Long applicationId) {
 
@@ -110,7 +107,6 @@ public class UserApplicationRoleService {
     // ============================================================
     // ELIMINAR ASIGNACIÓN
     // ============================================================
-
     public void delete(
             Long userId,
             Long applicationId,
@@ -140,7 +136,6 @@ public class UserApplicationRoleService {
     // ============================================================
     // BUSCAR DETALLE
     // ============================================================
-
     private UserApplicationRoleResponse findDetail(
             Long userId,
             Long applicationId,
@@ -170,7 +165,6 @@ public class UserApplicationRoleService {
     // ============================================================
     // VALIDAR USUARIO
     // ============================================================
-
     private void validateUser(Long userId) {
 
         userRepository
@@ -183,7 +177,6 @@ public class UserApplicationRoleService {
     // ============================================================
     // VALIDAR APLICACIÓN
     // ============================================================
-
     private void validateApplication(
             Long applicationId
     ) {
@@ -200,7 +193,6 @@ public class UserApplicationRoleService {
     // ============================================================
     // VALIDAR ROL
     // ============================================================
-
     private void validateRole(Long roleId) {
 
         roleRepository
@@ -209,4 +201,5 @@ public class UserApplicationRoleService {
                         new RoleNotFoundException(roleId)
                 );
     }
+
 }

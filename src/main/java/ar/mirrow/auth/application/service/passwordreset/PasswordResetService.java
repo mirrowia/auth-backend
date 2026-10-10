@@ -215,6 +215,52 @@ public class PasswordResetService {
     }
 
     // ============================================================
+    // CAMBIO DE CONTRASEÑA POR SUPERADMIN
+    // ============================================================
+
+    @Transactional
+    public void changePasswordByAdmin(Long userId, String newPassword) {
+
+        User user = userRepository
+                .findById(userId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Usuario no encontrado"
+                        )
+                );
+
+        LocalDateTime now = LocalDateTime.now();
+
+        String encodedPassword = passwordEncoder.encode(newPassword);
+
+        User updatedUser = new User(
+                user.id(),
+                user.name(),
+                user.lastName(),
+                user.email(),
+                user.username(),
+                encodedPassword,
+                user.enabled(),
+                user.lastLogin(),
+                user.createdAt(),
+                now
+        );
+
+        userRepository.save(updatedUser);
+
+        // Invalidar tokens de recuperación anteriores.
+        passwordResetTokenRepository.invalidateActiveTokens(
+                user.id(),
+                now
+        );
+
+        log.info(
+                "Contraseña actualizada por un administrador para el usuario ID {}",
+                user.id()
+        );
+    }
+
+    // ============================================================
     // GENERAR TOKEN
     // ============================================================
 

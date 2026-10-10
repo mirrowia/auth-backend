@@ -1,6 +1,7 @@
 package ar.mirrow.auth.controller;
 
 import ar.mirrow.auth.application.dto.auth.*;
+import ar.mirrow.auth.application.dto.passwordreset.AdminPasswordChangeRequest;
 import ar.mirrow.auth.application.dto.passwordreset.PasswordResetConfirmRequest;
 import ar.mirrow.auth.application.dto.passwordreset.PasswordResetRequest;
 import ar.mirrow.auth.application.service.auth.AuthService;
@@ -123,7 +124,6 @@ public class AuthController {
                 )
         );
     }
-
 
 
     // ============================================================
@@ -350,8 +350,8 @@ public class AuthController {
     }
 
     // ============================================================
-// RECUPERACIÓN DE CONTRASEÑA
-// ============================================================
+    // RECUPERACIÓN DE CONTRASEÑA
+    // ============================================================
 
     @Operation(
             summary = "Solicitar recuperación de contraseña",
@@ -420,6 +420,32 @@ public class AuthController {
                 )
         );
     }
+
+
+
+    @Operation(
+            summary = "Cambiar contraseña de un usuario",
+            description = "Permite a un SUPERADMIN establecer una nueva contraseña"
+    )
+    @SecurityRequirement(name = "bearerAuth")
+    @PreAuthorize("hasRole('SUPERADMIN')")
+    @PatchMapping("/users/{id}/password")
+    public ResponseEntity<TokenResponse> changeUserPassword(
+            @PathVariable Long id,
+            @Valid @RequestBody AdminPasswordChangeRequest request
+    ) {
+        passwordResetService.changePasswordByAdmin(
+                id,
+                request.newPassword()
+        );
+
+        return ResponseEntity.ok(
+                new TokenResponse(
+                        "Contraseña actualizada correctamente"
+                )
+        );
+    }
+
 
 
     // ============================================================

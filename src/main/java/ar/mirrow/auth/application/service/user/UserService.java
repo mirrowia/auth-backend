@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +26,11 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
 
     public UserResponse create(UserCreateRequest request) {
+
+        String username = normalizeUsername(request.username());
+        String email = normalizeEmail(request.email());
+        String name = normalizePersonName(request.name());
+        String lastName = normalizePersonName(request.lastName());
 
         validateUsernameNotExists(request.username());
         validateEmailNotExists(request.email());
@@ -37,10 +43,10 @@ public class UserService {
 
         User user = new User(
                 null,
-                request.name(),
-                request.lastName(),
-                request.email(),
-                request.username(),
+                name,
+                lastName,
+                email,
+                username,
                 encodedPassword,
                 true,
                 null,
@@ -84,70 +90,60 @@ public class UserService {
                                 new UserNotFoundException(id)
                         );
 
-        if (request.username() != null
-                && !request.username()
-                .equals(existingUser.username())) {
+        // Normalizar los datos recibidos.
+        String username = request.username() != null
+                ? normalizeUsername(request.username())
+                : existingUser.username();
 
-            validateUsernameNotExists(
-                    request.username()
-            );
+        String email = request.email() != null
+                ? normalizeEmail(request.email())
+                : existingUser.email();
+
+        String name = request.name() != null
+                ? normalizePersonName(request.name())
+                : existingUser.name();
+
+        String lastName = request.lastName() != null
+                ? normalizePersonName(request.lastName())
+                : existingUser.lastName();
+
+        // Validar duplicados utilizando los valores normalizados.
+        if (!username.equals(existingUser.username())) {
+            validateUsernameNotExists(username);
         }
 
-        if (request.email() != null
-                && !request.email()
-                .equals(existingUser.email())) {
-
-            validateEmailNotExists(
-                    request.email()
-            );
+        if (!email.equals(existingUser.email())) {
+            validateEmailNotExists(email);
         }
 
-        String password =
-                existingUser.password();
+        // Conservar la contraseña actual, salvo que se envíe una nueva.
+        String password = existingUser.password();
 
         if (request.password() != null
                 && !request.password().isBlank()) {
 
-            password =
-                    passwordEncoder.encode(
-                            request.password()
-                    );
+            password = passwordEncoder.encode(
+                    request.password()
+            );
         }
 
+        // Construir el usuario actualizado.
         User updatedUser = new User(
                 existingUser.id(),
-
-                request.name() != null
-                        ? request.name()
-                        : existingUser.name(),
-
-                request.lastName() != null
-                        ? request.lastName()
-                        : existingUser.lastName(),
-
-                request.email() != null
-                        ? request.email()
-                        : existingUser.email(),
-
-                request.username() != null
-                        ? request.username()
-                        : existingUser.username(),
-
+                name,
+                lastName,
+                email,
+                username,
                 password,
-
                 request.enabled() != null
                         ? request.enabled()
                         : existingUser.enabled(),
-
                 existingUser.lastLogin(),
-
                 existingUser.createdAt(),
-
                 LocalDateTime.now()
         );
 
-        User savedUser =
-                userRepository.save(updatedUser);
+        User savedUser = userRepository.save(updatedUser);
 
         return userDtoMapper.toResponse(savedUser);
     }
@@ -161,6 +157,50 @@ public class UserService {
                         );
 
         userRepository.delete(user);
+    }
+
+    private String normalizeUsername(String username) {
+        return username == null
+                ? null
+                : username.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private String normalizeEmail(String email) {
+        return email == null
+                ? null
+                : email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private String normalizePersonName(String value) {
+        if (value == null) {
+            return null;
+        }
+
+        String normalized = value.trim()
+                .replaceAll("\\s+", " ")
+                .toLowerCase(Locale.forLanguageTag("es-AR"));
+
+        StringBuilder result = new StringBuilder(normalized.length());
+        boolean capitalizeNext = true;
+
+        for (int i = 0; i < normalized.length();) {
+            int character = normalized.codePointAt(i);
+
+            result.appendCodePoint(
+                    capitalizeNext
+                            ? Character.toUpperCase(character)
+                            : character
+            );
+
+            capitalizeNext = Character.isWhitespace(character)
+                    || character == '-'
+                    || character == '\''
+                    || character == '’';
+
+            i += Character.charCount(character);
+        }
+
+        return result.toString();
     }
 
     private void validateUsernameNotExists(
