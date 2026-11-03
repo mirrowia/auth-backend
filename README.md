@@ -187,6 +187,6 @@ Repositorio: https://github.com/mirrowia/auth-backend
 
 ## 👤 Autor
 
-**Andres** – Estudiante de Ingeniería en Sistemas – UTN Campana
+**Andres Isella** – Estudiante de Ingeniería en Sistemas – UTN Campana
 
 Buenos Aires, Argentina
