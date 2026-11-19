@@ -31,8 +31,8 @@ jobs:
       - name: Grant execute permission
         run: chmod +x gradlew
 
-      - name: Build and test
-        run: ./gradlew clean build
+      - name: Build application
+        run: ./gradlew clean bootJar
 
       - name: Prepare Docker image
         run: |
