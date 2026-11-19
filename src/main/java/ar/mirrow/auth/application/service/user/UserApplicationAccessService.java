@@ -38,51 +38,34 @@ public class UserApplicationAccessService {
             Long userId,
             List<UserApplicationAccessRequest> requests
     ) {
-
         validateUser(userId);
 
-        List<UserApplicationRole> current =
-                userApplicationRoleRepository.findByUserId(userId);
-
-        for (UserApplicationRole existing : current) {
-
-            boolean stillExists =
-                    requests.stream()
-                            .anyMatch(request ->
-                                    request.applicationId()
-                                            .equals(existing.applicationId())
-                                            && request.roleId()
-                                            .equals(existing.roleId())
-                            );
-
-            if (!stillExists) {
-                userApplicationRoleRepository.delete(
-                        existing.userId(),
-                        existing.applicationId(),
-                        existing.roleId()
-                );
-            }
-        }
-
+        // Validar todas las asignaciones antes de modificar la información.
         for (UserApplicationAccessRequest request : requests) {
-
             validateApplication(request.applicationId());
             validateRole(request.roleId());
+        }
 
-            if (!userApplicationRoleRepository.exists(
-                    userId,
-                    request.applicationId(),
-                    request.roleId()
-            )) {
-
-                userApplicationRoleRepository.save(
-                        new UserApplicationRole(
-                                userId,
-                                request.applicationId(),
-                                request.roleId()
+        // Eliminar todas las asignaciones actuales.
+        userApplicationRoleRepository
+                .findByUserId(userId)
+                .forEach(existing ->
+                        userApplicationRoleRepository.delete(
+                                existing.userId(),
+                                existing.applicationId(),
+                                existing.roleId()
                         )
                 );
-            }
+
+        // Crear las nuevas asignaciones.
+        for (UserApplicationAccessRequest request : requests) {
+            userApplicationRoleRepository.save(
+                    new UserApplicationRole(
+                            userId,
+                            request.applicationId(),
+                            request.roleId()
+                    )
+            );
         }
     }
 

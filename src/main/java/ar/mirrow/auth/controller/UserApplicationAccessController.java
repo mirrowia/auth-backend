@@ -56,7 +56,7 @@ public class UserApplicationAccessController {
     @PutMapping("/api/users/{userId}/applications")
     public ResponseEntity<Void> update(
             @PathVariable Long userId,
-            @Valid @RequestBody List<UserApplicationAccessRequest> requests
+            @RequestBody List<@Valid UserApplicationAccessRequest> requests
     ) {
 
         accessService.update(userId, requests);
