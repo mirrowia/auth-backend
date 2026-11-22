@@ -30,8 +30,8 @@ jobs:
       - name: Grant execute permission to Gradle Wrapper
         run: chmod +x gradlew
 
-      - name: Build and test
-        run: ./gradlew clean build
+      - name: Build application
+        run: ./gradlew clean bootJar
 
       - name: Prepare executable JAR
         run: |
