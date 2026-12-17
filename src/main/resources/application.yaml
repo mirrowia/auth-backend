@@ -1,0 +1,151 @@
+# ============================================================
+# Configuración general de Spring
+# ============================================================
+
+spring:
+  # Nombre de la aplicación
+  application:
+    name: auth
+
+  # Deshabilita la autoconfiguración de usuario/contraseña
+  # por defecto de Spring Security.
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+
+  # ==========================================================
+  # Configuración de base de datos PostgreSQL
+  # ==========================================================
+
+  datasource:
+    url: jdbc:postgresql://${DB_SERVER_PG}:${DB_PORT_PG}/${DB_NAME_PG}
+    username: ${DB_USER_PG}
+    password: ${DB_PASSWORD_PG}
+    driver-class-name: org.postgresql.Driver
+
+  # ==========================================================
+  # Configuración de Flyway
+  # ==========================================================
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 2
+
+  # ==========================================================
+  # Configuración de correo
+  # ==========================================================
+
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        debug: false
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+            trust: ${MAIL_HOST}
+          socketFactory:
+            port: ${MAIL_PORT}
+            class: javax.net.ssl.SSLSocketFactory
+            fallback: false
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+# ============================================================
+# Configuración del servidor
+# ============================================================
+
+server:
+  port: ${PORT}
+
+
+# ============================================================
+# Configuración de la aplicación
+# ============================================================
+
+app:
+  # Autor de la aplicación
+  author: Andrés Isella - MW
+
+  # Código utilizado para identificar la aplicación
+  # dentro del sistema de autenticación.
+  application-code: AUTH
+
+  # Nombre de la aplicación para utilizarla en el correo
+  name: ${APP_NAME}
+
+  # URL del frontend
+  frontend-url: ${AUTH_FRONTEND_URL}
+
+  # Direcciones permitidas por CORS.
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS}
+
+
+# ============================================================
+# Configuración de logs
+# ============================================================
+
+logging:
+  level:
+    # Nivel general de logging
+    root: INFO
+
+    # Logging detallado de la aplicación
+    ar.mirrow.auth: DEBUG
+
+    # Spring Framework
+    org.springframework: INFO
+
+    # Spring Security
+    org.springframework.security: INFO
+
+    # Hibernate/JPA
+    org.hibernate: WARN
+
+    # JBoss Logging
+    org.jboss.logging: WARN
+
+    # RMI
+    sun.rmi: WARN
+
+    # JMX
+    javax.management: WARN
+
+  # Directorio donde se almacenan los logs
+  file:
+    path: ${LOG_PATH:./logs}
+
+
+# ============================================================
+# Configuración de seguridad JWT
+# ============================================================
+
+jwt:
+  # Clave utilizada para firmar y validar los JWT.
+  # Debe configurarse mediante variable de entorno.
+  secret: ${JWT_SECRET}
+
+  # Tiempo de expiración del JWT.
+  # Debe configurarse mediante variable de entorno.
+  expiration: ${JWT_EXPIRATION}
+
+
+# ============================================================
+# Configuración de OpenAPI / Swagger
+# ============================================================
+
+springdoc:
+  # URL de acceso a Swagger UI
+  swagger-ui:
+    path: /swagger-ui.html
+
+  # URL del documento OpenAPI
+  api-docs:
+    path: /v3/api-docs
