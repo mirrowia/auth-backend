@@ -1,18 +1,18 @@
-\# Auth Backend — Instrucciones para Claude Code
+\# Auth Backend â€” Instrucciones para Claude Code
 
 
 
-\## 1. Descripción del proyecto
+\## 1. DescripciÃ³n del proyecto
 
 
 
-Backend del sistema centralizado de autenticación.
+Backend del sistema centralizado de autenticaciÃ³n.
 
 
 
-\- Nombre de aplicación: `auth`
+\- Nombre de aplicaciÃ³n: `auth`
 
-\- Código de aplicación: `AUTH`
+\- CÃ³digo de aplicaciÃ³n: `AUTH`
 
 \- Grupo Java: `ar.mirrow`
 
@@ -20,7 +20,7 @@ Backend del sistema centralizado de autenticación.
 
 
 
-\## 2. Tecnologías
+\## 2. TecnologÃ­as
 
 
 
@@ -48,15 +48,15 @@ Backend del sistema centralizado de autenticación.
 
 
 
-DB2 está disponible como driver de ejecución para integraciones que lo requieran.
+DB2 estÃ¡ disponible como driver de ejecuciÃ³n para integraciones que lo requieran.
 
 
 
-\## 3. Arquitectura y organización
+\## 3. Arquitectura y organizaciÃ³n
 
 
 
-El código se organiza por responsabilidades:
+El cÃ³digo se organiza por responsabilidades:
 
 
 
@@ -64,11 +64,11 @@ El código se organiza por responsabilidades:
 
 \- `application/exception`: excepciones y manejo global de errores.
 
-\- `application/mapper`: conversión entre DTO y modelos.
+\- `application/mapper`: conversiÃ³n entre DTO y modelos.
 
-\- `application/service`: lógica de aplicación y casos de uso.
+\- `application/service`: lÃ³gica de aplicaciÃ³n y casos de uso.
 
-\- `config`: configuración de Spring, CORS, seguridad y OpenAPI.
+\- `config`: configuraciÃ³n de Spring, CORS, seguridad y OpenAPI.
 
 \- `controller`: endpoints REST.
 
@@ -82,7 +82,7 @@ El código se organiza por responsabilidades:
 
 
 
-Respetar la separación de responsabilidades existente. No introducir dependencias entre capas que contradigan los patrones actuales.
+Respetar la separaciÃ³n de responsabilidades existente. No introducir dependencias entre capas que contradigan los patrones actuales.
 
 
 
@@ -92,59 +92,59 @@ Respetar la separación de responsabilidades existente. No introducir dependenci
 
 \- Utilizar Spring Data JPA para el acceso a PostgreSQL.
 
-\- Mantener la separación entre modelos de dominio, entidades de persistencia y repositorios.
+\- Mantener la separaciÃ³n entre modelos de dominio, entidades de persistencia y repositorios.
 
 \- Utilizar Flyway para administrar los cambios del esquema.
 
 \- Las migraciones se encuentran en `src/main/resources/db/migration`.
 
-\- Las migraciones existentes son inmutables una vez aplicadas en entornos compartidos. Para nuevos cambios, crear una migración con una versión posterior.
+\- Las migraciones existentes son inmutables una vez aplicadas en entornos compartidos. Para nuevos cambios, crear una migraciÃ³n con una versiÃ³n posterior.
 
-\- No utilizar `JdbcTemplate` como alternativa a JPA sin una justificación técnica y aprobación.
-
-
-
-No modificar datos persistentes ni ejecutar migraciones destructivas sin autorización explícita.
+\- No utilizar `JdbcTemplate` como alternativa a JPA sin una justificaciÃ³n tÃ©cnica y aprobaciÃ³n.
 
 
 
-\## 5. Seguridad y autenticación
+No modificar datos persistentes ni ejecutar migraciones destructivas sin autorizaciÃ³n explÃ­cita.
 
 
 
-La aplicación utiliza Spring Security y JWT.
+\## 5. Seguridad y autenticaciÃ³n
 
 
 
-\- La configuración general está en `config/SecurityConfig`.
-
-\- La aplicación utiliza sesiones stateless.
-
-\- El filtro JWT está en `infrastructure/security`.
-
-\- El manejo de errores de autenticación utiliza `JwtAuthenticationEntryPoint`.
-
-\- La autorización a nivel de método está habilitada mediante `@EnableMethodSecurity`.
-
-\- Los endpoints protegidos requieren autenticación.
-
-\- Los endpoints públicos están declarados explícitamente en `SecurityConfig`.
+La aplicaciÃ³n utiliza Spring Security y JWT.
 
 
 
-Respetar el mecanismo de autenticación existente y su integración con el sistema centralizado.
+\- La configuraciÃ³n general estÃ¡ en `config/SecurityConfig`.
+
+\- La aplicaciÃ³n utiliza sesiones stateless.
+
+\- El filtro JWT estÃ¡ en `infrastructure/security`.
+
+\- El manejo de errores de autenticaciÃ³n utiliza `JwtAuthenticationEntryPoint`.
+
+\- La autorizaciÃ³n a nivel de mÃ©todo estÃ¡ habilitada mediante `@EnableMethodSecurity`.
+
+\- Los endpoints protegidos requieren autenticaciÃ³n.
+
+\- Los endpoints pÃºblicos estÃ¡n declarados explÃ­citamente en `SecurityConfig`.
 
 
 
-No introducir mecanismos alternativos de autenticación, modificar la validación de JWT ni cambiar las reglas de autorización sin analizar previamente sus implicancias.
+Respetar el mecanismo de autenticaciÃ³n existente y su integraciÃ³n con el sistema centralizado.
 
 
 
-\## 6. Configuración y variables de entorno
+No introducir mecanismos alternativos de autenticaciÃ³n, modificar la validaciÃ³n de JWT ni cambiar las reglas de autorizaciÃ³n sin analizar previamente sus implicancias.
 
 
 
-La configuración general se encuentra en:
+\## 6. ConfiguraciÃ³n y variables de entorno
+
+
+
+La configuraciÃ³n general se encuentra en:
 
 
 
@@ -160,15 +160,15 @@ Las configuraciones sensibles y dependientes del entorno se obtienen mediante va
 
 
 
-No incorporar credenciales, tokens, claves secretas ni valores ficticios al código o a los archivos de configuración.
+No incorporar credenciales, tokens, claves secretas ni valores ficticios al cÃ³digo o a los archivos de configuraciÃ³n.
 
 
 
-No agregar valores predeterminados para variables obligatorias sin autorización explícita.
+No agregar valores predeterminados para variables obligatorias sin autorizaciÃ³n explÃ­cita.
 
 
 
-Antes de modificar una configuración, verificar sus referencias y el impacto en los distintos entornos.
+Antes de modificar una configuraciÃ³n, verificar sus referencias y el impacto en los distintos entornos.
 
 
 
@@ -180,7 +180,7 @@ Las pruebas utilizan JUnit y Spring Boot Test.
 
 
 
-Ejecutar las verificaciones pertinentes según el alcance del cambio.
+Ejecutar las verificaciones pertinentes segÃºn el alcance del cambio.
 
 
 
@@ -188,7 +188,7 @@ No eliminar pruebas ni introducir configuraciones artificiales para conseguir qu
 
 
 
-Si una prueba requiere variables de entorno o servicios externos que no están disponibles, informar esa limitación claramente.
+Si una prueba requiere variables de entorno o servicios externos que no estÃ¡n disponibles, informar esa limitaciÃ³n claramente.
 
 
 
@@ -196,15 +196,15 @@ Si una prueba requiere variables de entorno o servicios externos que no están d
 
 
 
-\- Mantener el lenguaje y las convenciones existentes en el código.
+\- Mantener el lenguaje y las convenciones existentes en el cÃ³digo.
 
 \- Priorizar soluciones simples y mantenibles.
 
 \- Evitar refactorizaciones ajenas al requerimiento.
 
-\- No duplicar lógica existente.
+\- No duplicar lÃ³gica existente.
 
-\- No incorporar dependencias sin justificación.
+\- No incorporar dependencias sin justificaciÃ³n.
 
 \- No modificar contratos REST sin evaluar el impacto sobre los consumidores.
 
@@ -224,9 +224,9 @@ Si una prueba requiere variables de entorno o servicios externos que no están d
 
 \- Explicar los archivos modificados y las consecuencias de los cambios.
 
-\- No realizar commits ni pushes sin autorización explícita.
+\- No realizar commits ni pushes sin autorizaciÃ³n explÃ­cita.
 
-\- No ejecutar despliegues sin autorización explícita.
+\- No ejecutar despliegues sin autorizaciÃ³n explÃ­cita.
 
 
 
@@ -238,13 +238,13 @@ Para cada tarea:
 
 
 
-1\. Analizar el problema y el código existente.
+1\. Analizar el problema y el cÃ³digo existente.
 
 2\. Identificar los archivos involucrados y las dependencias.
 
-3\. Presentar un plan concreto de implementación.
+3\. Presentar un plan concreto de implementaciÃ³n.
 
-4\. Esperar aprobación explícita antes de modificar archivos.
+4\. Esperar aprobaciÃ³n explÃ­cita antes de modificar archivos.
 
 5\. Implementar exclusivamente los cambios aprobados.
 
@@ -252,13 +252,12 @@ Para cada tarea:
 
 7\. Revisar el resultado mediante `git diff`.
 
-8\. Explicar los cambios realizados y cualquier limitación encontrada.
+8\. Explicar los cambios realizados y cualquier limitaciÃ³n encontrada.
 
 
 
-Si falta información importante, preguntar antes de asumir.
+Si falta informaciÃ³n importante, preguntar antes de asumir.
 
 
 
-No modificar archivos cuando el usuario solicita solamente una explicación, diagnóstico o análisis.
-
+No modificar archivos cuando el usuario solicita solamente una explicaciÃ³n, diagnÃ³stico o anÃ¡lisis.
