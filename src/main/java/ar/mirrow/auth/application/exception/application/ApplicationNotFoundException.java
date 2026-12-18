@@ -10,4 +10,12 @@ public class ApplicationNotFoundException
                         + id
         );
     }
+
+    public ApplicationNotFoundException(String code) {
+
+        super(
+                "Aplicación no encontrada con código: "
+                        + code
+        );
+    }
 }
