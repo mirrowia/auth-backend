@@ -149,3 +149,17 @@ springdoc:
   # URL del documento OpenAPI
   api-docs:
     path: /v3/api-docs
+
+# ============================================================
+# Actuator / health check
+# ============================================================
+# El estado del servidor de correo NO se incluye en /actuator/health:
+# un problema de SMTP no debe marcar el backend como caído ni frenar
+# un despliegue (el script de despliegue usa este endpoint).
+# Si el correo falla, solo falla la solicitud de recuperación de
+# contraseña, y queda registrado en el log.
+
+management:
+  health:
+    mail:
+      enabled: false
