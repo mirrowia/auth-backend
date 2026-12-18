@@ -110,10 +110,12 @@ jobs:
   # El despliegue lo hace /usr/local/sbin/deploy-auth-backend en el servidor
   # (ver deploy/README.md): health check y rollback automático incluidos.
   # ------------------------------------------------------------------
+  # Solo despliega si el repo tiene DEPLOY_RUNNER_LABEL (repos de clientes).
+  # En el repo principal (mirrowia) se compila y publica la imagen, sin desplegar.
   deploy:
     name: Deploy Auth Backend
     needs: publish
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_RUNNER_LABEL != ''
     runs-on:
       - self-hosted
       - linux
