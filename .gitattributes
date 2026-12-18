@@ -1,3 +1,5 @@
 /gradlew text eol=lf
 *.bat text eol=crlf
 *.jar binary
+# Los scripts de despliegue deben tener finales de línea LF
+*.sh text eol=lf
