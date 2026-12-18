@@ -5,6 +5,7 @@ import ar.mirrow.auth.infrastructure.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -70,6 +71,15 @@ public class SecurityConfig {
                                 "/api/auth/session",
                                 "/api/auth/password-reset/request",
                                 "/api/auth/password-reset/confirm"
+                        ).permitAll()
+
+                        // ------------------------------------------------
+                        // Novedades publicadas (solo lectura)
+                        // ------------------------------------------------
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/release-notes"
                         ).permitAll()
 
                         // ------------------------------------------------

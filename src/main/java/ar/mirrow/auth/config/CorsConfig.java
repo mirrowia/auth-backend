@@ -45,8 +45,24 @@ public class CorsConfig {
 
         configuration.setAllowCredentials(true);
 
+        // Novedades publicadas: endpoint público de solo lectura.
+        // Cualquier origen, sin cookies.
+        CorsConfiguration releaseNotes =
+                new CorsConfiguration();
+
+        releaseNotes.setAllowedOriginPatterns(List.of("*"));
+        releaseNotes.setAllowedMethods(List.of("GET", "OPTIONS"));
+        releaseNotes.setAllowedHeaders(List.of("*"));
+        releaseNotes.setAllowCredentials(false);
+
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
+
+        // Se registra antes que "/**": gana la primera configuración que coincide.
+        source.registerCorsConfiguration(
+                "/api/release-notes",
+                releaseNotes
+        );
 
         source.registerCorsConfiguration(
                 "/**",
