@@ -67,8 +67,12 @@ defecto: sin ellas el backend no arranca):
 
 Si el servicio del backend usa `environment:` en lugar de `env_file`, agregarlas a esa lista.
 
-**Cuenta que envía los correos:** se guarda en la tabla `mail_config` (la contraseña
-cifrada). Cargarla una vez, con un usuario SUPERADMIN en AUTH, desde Swagger o con:
+**Cuenta que envía los correos** (reportes y recuperación de contraseña): se guarda en
+la tabla `mail_config`, con la contraseña cifrada. Las variables `MAIL_HOST`,
+`MAIL_PORT`, `MAIL_USERNAME` y `MAIL_PASSWORD` ya no se usan y se pueden quitar del
+`.env`. Después del primer despliegue, un SUPERADMIN tiene que cargar la cuenta en
+Administración → **Cuenta de correo** (hasta entonces no se envían correos). También
+se puede cargar con:
 
 ```bash
 curl -X PUT https://<auth-api>/api/mail-config \

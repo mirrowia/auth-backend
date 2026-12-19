@@ -20,8 +20,8 @@ import org.springframework.web.bind.annotation.*;
 @PreAuthorize("hasAuthority('APP_AUTH') and hasRole('SUPERADMIN')")
 @SecurityRequirement(name = "bearerAuth")
 @Tag(
-        name = "Correo de reportes",
-        description = "Cuenta SMTP que envía los reportes del portal"
+        name = "Cuenta de correo",
+        description = "Cuenta SMTP que envía los reportes del portal y la recuperación de contraseña"
 )
 public class MailConfigController {
 

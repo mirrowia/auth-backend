@@ -5,6 +5,6 @@ public class MailConfigNotConfiguredException
 
     public MailConfigNotConfiguredException() {
 
-        super("La cuenta de correo que envía los reportes no está configurada (tabla mail_config)");
+        super("La cuenta de correo no está configurada: un SUPERADMIN debe cargarla en Administración → Cuenta de correo");
     }
 }

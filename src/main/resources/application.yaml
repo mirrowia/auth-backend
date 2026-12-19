@@ -33,31 +33,6 @@ spring:
     baseline-version: 2
 
   # ==========================================================
-  # Configuración de correo
-  # ==========================================================
-
-  mail:
-    host: ${MAIL_HOST}
-    port: ${MAIL_PORT}
-    username: ${MAIL_USERNAME}
-    password: ${MAIL_PASSWORD}
-    properties:
-      mail:
-        debug: false
-        smtp:
-          auth: true
-          ssl:
-            enable: true
-            trust: ${MAIL_HOST}
-          socketFactory:
-            port: ${MAIL_PORT}
-            class: javax.net.ssl.SSLSocketFactory
-            fallback: false
-          connectiontimeout: 5000
-          timeout: 5000
-          writetimeout: 5000
-
-  # ==========================================================
   # Adjuntos de los reportes del portal (imágenes de hasta 5 MB)
   # ==========================================================
 

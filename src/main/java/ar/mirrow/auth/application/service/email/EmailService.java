@@ -1,25 +1,27 @@
 package ar.mirrow.auth.application.service.email;
 
+import ar.mirrow.auth.application.service.support.MailConfigService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.stereotype.Service;
 
+/**
+ * Correo de recuperación de contraseña. Usa la misma cuenta SMTP que
+ * los reportes del portal (tabla mail_config).
+ */
 @Service
 @RequiredArgsConstructor
 public class EmailService {
 
-    private final JavaMailSender mailSender;
+    private final MailConfigService mailConfigService;
 
     @Value("${app.frontend-url}")
     private String frontendUrl;
 
     @Value("${app.name}")
     private String applicationName;
-
-    @Value("${spring.mail.username}")
-    private String fromEmail;
 
     public void sendPasswordResetEmail(
             String email,
@@ -31,10 +33,13 @@ public class EmailService {
                         + "/auth/reset-password?token="
                         + token;
 
+        JavaMailSenderImpl mailSender =
+                mailConfigService.buildSender();
+
         SimpleMailMessage message =
                 new SimpleMailMessage();
 
-        message.setFrom(fromEmail);
+        message.setFrom(mailSender.getUsername());
 
         message.setTo(email);
 

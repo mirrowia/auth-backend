@@ -18,7 +18,8 @@ import java.time.LocalDateTime;
 import java.util.Properties;
 
 /**
- * Cuenta SMTP que envía los reportes, guardada en la tabla mail_config.
+ * Cuenta SMTP que envía todos los correos (reportes del portal y
+ * recuperación de contraseña), guardada en la tabla mail_config.
  * Puerto 465: SSL directo (como spring.mail). Cualquier otro puerto
  * (p. ej. 587): STARTTLS obligatorio.
  */
@@ -96,12 +97,12 @@ public class MailConfigService {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom(sender.getUsername());
         message.setTo(supportProperties.reportEmail());
-        message.setSubject("Prueba de la cuenta de correo de reportes");
+        message.setSubject("Prueba de la cuenta de correo");
         message.setText(
                 """
                 Este es un correo de prueba enviado desde la configuración de correo del portal.
 
-                Si lo recibiste, la cuenta que envía los reportes está bien configurada.
+                Si lo recibiste, la cuenta que envía los reportes y la recuperación de contraseña está bien configurada.
 
                 Solicitado por: %s
                 """.formatted(requestedBy)
