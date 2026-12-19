@@ -2,6 +2,7 @@ package ar.mirrow.auth.application.service.support;
 
 import ar.mirrow.auth.application.dto.support.SupportContextResponse;
 import ar.mirrow.auth.application.dto.support.SupportReportResponse;
+import ar.mirrow.auth.application.exception.support.MailConfigNotConfiguredException;
 import ar.mirrow.auth.application.exception.support.SupportReportForbiddenException;
 import ar.mirrow.auth.application.exception.support.SupportReportNotFoundException;
 import ar.mirrow.auth.application.exception.support.SupportReportStateException;
@@ -13,6 +14,7 @@ import ar.mirrow.auth.domain.model.SupportReportStatus;
 import ar.mirrow.auth.domain.model.SupportReportType;
 import ar.mirrow.auth.domain.model.User;
 import ar.mirrow.auth.domain.model.UserApplicationRoleDetail;
+import ar.mirrow.auth.domain.repository.MailConfigRepository;
 import ar.mirrow.auth.domain.repository.SupportReportRepository;
 import ar.mirrow.auth.domain.repository.UserApplicationRoleRepository;
 import ar.mirrow.auth.domain.repository.UserRepository;
@@ -67,6 +69,8 @@ public class SupportReportService {
 
     private final SupportMailService supportMailService;
 
+    private final MailConfigRepository mailConfigRepository;
+
     private final String authApplicationCode;
 
     public SupportReportService(
@@ -75,6 +79,7 @@ public class SupportReportService {
             UserApplicationRoleRepository userApplicationRoleRepository,
             SupportLogService supportLogService,
             SupportMailService supportMailService,
+            MailConfigRepository mailConfigRepository,
             @Value("${app.application-code}") String authApplicationCode
     ) {
 
@@ -83,6 +88,7 @@ public class SupportReportService {
         this.userApplicationRoleRepository = userApplicationRoleRepository;
         this.supportLogService = supportLogService;
         this.supportMailService = supportMailService;
+        this.mailConfigRepository = mailConfigRepository;
         this.authApplicationCode = authApplicationCode;
     }
 
@@ -112,6 +118,7 @@ public class SupportReportService {
 
         return new SupportContextResponse(
                 isReviewer(access),
+                isMailConfigured(),
                 List.copyOf(applications.values())
         );
     }
@@ -127,6 +134,11 @@ public class SupportReportService {
             String message,
             List<MultipartFile> images
     ) {
+
+        // Sin cuenta de correo no se pueden enviar: no se crean reportes
+        if (!isMailConfigured()) {
+            throw new MailConfigNotConfiguredException();
+        }
 
         User user = findUser(username);
         List<UserApplicationRoleDetail> access = accessOf(user);
@@ -503,6 +515,11 @@ public class SupportReportService {
                     "Solo un ADMIN o SUPERADMIN de AUTH puede revisar reportes"
             );
         }
+    }
+
+    private boolean isMailConfigured() {
+
+        return mailConfigRepository.find().isPresent();
     }
 
     private boolean isReviewer(
