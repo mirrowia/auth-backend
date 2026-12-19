@@ -57,6 +57,15 @@ spring:
           timeout: 5000
           writetimeout: 5000
 
+  # ==========================================================
+  # Adjuntos de los reportes del portal (imágenes de hasta 5 MB)
+  # ==========================================================
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 30MB
+
 # ============================================================
 # Configuración del servidor
 # ============================================================
@@ -86,6 +95,23 @@ app:
   # Direcciones permitidas por CORS.
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS}
+
+  # Reportes de problema y consultas/solicitudes del portal
+  support:
+    # Destinatario de los reportes
+    report-email: ${SUPPORT_REPORT_EMAIL}
+
+    # Clave con la que se cifra la contraseña SMTP de la tabla mail_config.
+    # Si cambia, hay que volver a cargar la configuración (PUT /api/mail-config).
+    mail-config-key: ${MAIL_CONFIG_KEY}
+
+    # Token compartido con los backends para pedir sus logs del día
+    logs-token: ${SUPPORT_LOGS_TOKEN}
+
+    # URL base (sin /api) del backend de cada aplicación, accesible
+    # desde el contenedor de Auth. Los logs de AUTH se leen del archivo propio.
+    log-sources:
+      PAGO_PROVEEDORES: ${PAGO_PROVEEDORES_INTERNAL_URL}
 
 
 # ============================================================

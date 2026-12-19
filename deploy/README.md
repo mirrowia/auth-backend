@@ -53,6 +53,37 @@ sudo visudo -c
 En el primer despliegue, el script toma la imagen que está corriendo, la etiqueta
 como `auth-frontend:initial` / `auth-backend:initial` y la usa como respaldo.
 
+## Reportes y consultas del portal
+
+El backend necesita estas variables en `/opt/docker/auth/.env` (no tienen valor por
+defecto: sin ellas el backend no arranca):
+
+| Variable | Valor |
+|---|---|
+| `SUPPORT_REPORT_EMAIL` | Dirección que recibe los reportes |
+| `MAIL_CONFIG_KEY` | Clave para cifrar la contraseña SMTP guardada en `mail_config`. Generar una (`openssl rand -base64 32`) y **no cambiarla**: si cambia, hay que volver a cargar la configuración de correo |
+| `SUPPORT_LOGS_TOKEN` | Token compartido con el backend de Pago de Proveedores (mismo valor en los dos `.env`). Generar con `openssl rand -hex 32` |
+| `PAGO_PROVEEDORES_INTERNAL_URL` | URL base del backend de Pago **sin `/api`**, accesible desde el contenedor de Auth (p. ej. `http://<servidor>:9280`) |
+
+Si el servicio del backend usa `environment:` en lugar de `env_file`, agregarlas a esa lista.
+
+**Cuenta que envía los correos:** se guarda en la tabla `mail_config` (la contraseña
+cifrada). Cargarla una vez, con un usuario SUPERADMIN en AUTH, desde Swagger o con:
+
+```bash
+curl -X PUT https://<auth-api>/api/mail-config \
+  -H 'Content-Type: application/json' -b 'cookies del login' \
+  -d '{"host":"<smtp>","port":465,"username":"<cuenta>","password":"<contraseña>"}'
+```
+
+**Logs:** para adjuntar los logs del día y que no se pierdan en cada redeploy, montar
+la carpeta de logs del contenedor en el servicio del backend:
+
+```yaml
+    volumes:
+      - ./logs/auth-backend:/app/logs
+```
+
 ## Configuración por cliente
 
 | | Bligraf | Estudio Bissio (Viper) |

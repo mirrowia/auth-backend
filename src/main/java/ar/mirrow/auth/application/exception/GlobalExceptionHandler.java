@@ -6,12 +6,14 @@ import ar.mirrow.auth.application.exception.auth.InvalidRefreshTokenException;
 import ar.mirrow.auth.application.exception.auth.UsuarioDeshabilitadoException;
 import ar.mirrow.auth.application.exception.role.RoleNameAlreadyExistsException;
 import ar.mirrow.auth.application.exception.role.RoleNotFoundException;
+import ar.mirrow.auth.application.exception.support.*;
 import ar.mirrow.auth.application.exception.user.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
@@ -242,6 +244,69 @@ public class GlobalExceptionHandler {
         return buildResponse(
                 HttpStatus.FORBIDDEN,
                 exception.getMessage()
+        );
+    }
+
+    // ============================================================
+    // REPORTES
+    // ============================================================
+
+    @ExceptionHandler(SupportReportNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleSupportReportNotFound(
+            SupportReportNotFoundException exception
+    ) {
+        return buildResponse(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
+
+    @ExceptionHandler(SupportReportValidationException.class)
+    public ResponseEntity<Map<String, Object>> handleSupportReportValidation(
+            SupportReportValidationException exception
+    ) {
+        return buildResponse(HttpStatus.BAD_REQUEST, exception.getMessage());
+    }
+
+    @ExceptionHandler(SupportReportForbiddenException.class)
+    public ResponseEntity<Map<String, Object>> handleSupportReportForbidden(
+            SupportReportForbiddenException exception
+    ) {
+        return buildResponse(HttpStatus.FORBIDDEN, exception.getMessage());
+    }
+
+    @ExceptionHandler(SupportReportStateException.class)
+    public ResponseEntity<Map<String, Object>> handleSupportReportState(
+            SupportReportStateException exception
+    ) {
+        return buildResponse(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler(MailConfigValidationException.class)
+    public ResponseEntity<Map<String, Object>> handleMailConfigValidation(
+            MailConfigValidationException exception
+    ) {
+        return buildResponse(HttpStatus.BAD_REQUEST, exception.getMessage());
+    }
+
+    @ExceptionHandler(MailConfigNotConfiguredException.class)
+    public ResponseEntity<Map<String, Object>> handleMailConfigNotConfigured(
+            MailConfigNotConfiguredException exception
+    ) {
+        return buildResponse(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler(MailConfigTestException.class)
+    public ResponseEntity<Map<String, Object>> handleMailConfigTest(
+            MailConfigTestException exception
+    ) {
+        return buildResponse(HttpStatus.BAD_GATEWAY, exception.getMessage());
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<Map<String, Object>> handleMaxUploadSize(
+            MaxUploadSizeExceededException exception
+    ) {
+        return buildResponse(
+                HttpStatus.CONTENT_TOO_LARGE,
+                "Los adjuntos superan el tamaño permitido (5 MB por imagen)"
         );
     }
 }
